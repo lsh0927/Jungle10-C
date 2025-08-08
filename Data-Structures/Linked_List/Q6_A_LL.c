@@ -88,7 +88,42 @@ int main()
 
 int moveMaxToFront(ListNode **ptrHead)
 {
-    /* add your code here */
+	//빈 리스트 혹은 노드가 하나뿐
+    if(*ptrHead == NULL || (*ptrHead)->next==NULL){
+		return 0;
+	}
+
+	ListNode* cur= *ptrHead;
+	ListNode* maxNode= *ptrHead;
+	ListNode* maxPrev= NULL;
+	ListNode* prev= NULL;
+
+	//순회하면서 최대 탐색
+	while(cur!=NULL){
+		if (cur->item > maxNode->item){
+			maxNode=cur;
+			maxPrev=prev;
+		}
+		prev= cur;
+		cur= cur->next;
+	}
+
+	//최댓값이 이미 맨 앞에 있으면 리턴
+	if(maxNode==*ptrHead){
+		return maxNode->item;
+	}
+
+	// 최댓값 노드를 원래 리스트에서 분리
+	if(maxPrev != NULL){
+        maxPrev->next = maxNode->next;
+    }
+
+
+	//최대값 노드를 앞으로
+	maxNode->next=*ptrHead;
+	*ptrHead = maxNode;
+
+	return maxNode->item;
 }
 
 //////////////////////////////////////////////////////////////////////////////////

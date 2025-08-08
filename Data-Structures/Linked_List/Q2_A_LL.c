@@ -103,7 +103,38 @@ int main()
 
 void alternateMergeLinkedList(LinkedList *ll1, LinkedList *ll2)
 {
-    /* add your code here */
+	//두 연결리스트의 인덱스별 병합 : ll1[1] < ll2[1] < ll1[2] < ll2[2] 
+	//길이가 다르면 다른 것은 병합한 리스트 맨 뒤에 그대로 추가
+
+	//각 리스트의 길이 탐색
+	int len1=0;
+	int len2=0;
+
+	if(ll1 == NULL || ll2 == NULL) {
+    	return;
+	}
+
+	if(ll1->head == NULL || ll2->head == NULL) {
+        return;  
+    }
+
+	ListNode* cur1 = ll1->head;
+    ListNode* cur2 = ll2->head;
+
+	while(cur1!=NULL && cur2!=NULL){
+		ListNode* next2= cur2->next;
+
+		//ll2의 노드를 ll1의 cur다음에
+		cur2->next= cur1->next;
+		cur1->next= cur2;
+
+		//cur1을 두칸앞으로
+		cur1= cur2->next;
+		cur2= next2;
+	}
+
+	// ll2의 head를 남은 노드들로 업데이트
+    ll2->head = cur2;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////

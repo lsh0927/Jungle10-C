@@ -86,7 +86,70 @@ int main()
 
 void moveOddItemsToBack(LinkedList *ll)
 {
-	/* add your code here */
+	if (ll==NULL || ll->head==NULL)
+	{
+		return;
+	}
+	
+	// ListNode* cur=ll->head;
+	// LinkedList* newList=NULL;
+	// ListNode* tmp;
+
+	//홀수를 발견하면 tmp의 Next가 cur를 가리키게 하고, cur 전의 노드는 그 다음 노드를 가리키케
+	//while (cur!=NULL)
+	//{
+		//짝수에서 그 다음 홀수를 발견해야 단일 연결리스트에서 포인터 이동이 가능한가
+		
+		// if (cur->item %2 !=0){
+		// 	//홀수를 newList에 연결
+		// 	newList->head=cur;
+			
+		// }
+	//}
+	ListNode* prev= NULL;
+	ListNode* cur= ll->head;
+	ListNode* oddHead= NULL;
+	ListNode* oddTail= NULL;
+
+
+	while(cur!=NULL){
+		if (cur->item%2!=0){
+			ListNode* next= cur->next;
+
+			//현재 노드를 리스트에서 제거
+			if(prev==NULL){
+				ll->head=next; 
+			}else{
+				prev->next=next;
+			}
+
+			//홀수 리스트에 추가
+			if (oddHead==NULL){
+				oddHead=oddTail=cur;
+			}else{
+				//헤드는 가만히 있고 테일만  
+				oddTail->next= cur;
+				oddTail=cur;
+			}
+			cur->next=NULL;
+			cur=next;
+		}
+		else{
+			prev=cur;
+			cur=cur->next;
+		}
+	}
+
+	//홀수 노드를 리스트 끝에 연결
+	if(oddHead!=NULL){
+		if(ll->head==NULL){
+			ll->head=oddHead;
+		}
+		else{
+			prev->next= oddHead;
+		}
+	}
+	
 }
 
 ///////////////////////////////////////////////////////////////////////////////////

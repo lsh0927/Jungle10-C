@@ -87,7 +87,19 @@ int main()
 
 void RecursiveReverse(ListNode **ptrHead)
 {
-	/* add your code here */
+	//빈 리스트 혹은 노드가 하나뿐
+    if(*ptrHead == NULL || (*ptrHead)->next==NULL){
+		return 0;
+	}
+	ListNode *first = *ptrHead;      // 현재 첫 번째 노드
+    ListNode *rest = first->next;    // 나머지 리스트
+
+	RecursiveReverse(&rest);
+
+	first-> next->next=first; 
+	first-> next = NULL;
+
+	*ptrHead=rest;
 }
 
 //////////////////////////////////////////////////////////////////////////////////

@@ -88,9 +88,65 @@ int main()
 
 //////////////////////////////////////////////////////////////////////////////////
 
+
 int insertSortedLL(LinkedList *ll, int item)
 {
-	/* add your code here */
+	ListNode *pre, *cur;
+
+	if (ll==NULL){
+		return -1;
+	}
+
+	if (ll->head==NULL){
+		cur=ll->head;
+		ll->head= malloc(sizeof(ListNode));
+		ll->head->item=item;
+		ll->head->next=cur;
+		ll->size++;
+		return 0;
+	}
+
+	//이미 존재하는 정수의 삽입을 허용하지 않음
+
+	ListNode* tmp;
+	tmp=ll->head;
+	int idx=0;
+	while (tmp!=NULL){
+		if (item==tmp->item)
+		{
+			return -1;
+		}
+		tmp=tmp->next;
+	}
+
+	cur=ll->head;
+	
+	// 맨 앞에 삽입해야 하는 경우
+   	if (item < ll->head->item) {
+   		cur = malloc(sizeof(ListNode));
+   		cur->item = item;
+   		cur->next = ll->head;
+   		ll->head = cur;
+   		ll->size++;
+   		return 0;
+   	}
+
+   	// 삽입 위치 찾기
+   	pre = ll->head;
+   	idx = 1;  // pre 다음에 삽입
+   	
+	while (pre->next != NULL && item > pre->next->item) {
+   		pre = pre->next;
+   		idx++;
+   	}
+
+	cur = malloc(sizeof(ListNode));
+	cur->item = item;
+	cur->next = pre->next;
+	pre->next = cur;
+	ll->size++;
+
+	return idx;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////
@@ -159,6 +215,7 @@ int insertNode(LinkedList *ll, int index, int value){
 
 	// If empty list or inserting first node, need to update head pointer
 	if (ll->head == NULL || index == 0){
+		//li->head는 ListNode를 가리키는 ListNode* 타입
 		cur = ll->head;
 		ll->head = malloc(sizeof(ListNode));
 		ll->head->item = value;

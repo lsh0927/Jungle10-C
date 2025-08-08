@@ -86,7 +86,50 @@ int main()
 
 void moveEvenItemsToBack(LinkedList *ll)
 {
-	/* add your code here */
+	if(ll==NULL || ll->head==NULL){
+		return;
+	}
+	ListNode* prev=NULL;
+	ListNode* cur=ll->head;
+
+	ListNode* evenHead=NULL;
+	ListNode* evenTail=NULL;
+
+	while(cur!=NULL){
+		if(cur -> item %2 ==0){
+			ListNode* next= cur->next;
+
+			//현재 노드를 리스트에서 제거
+			if(prev==NULL){
+				ll->head=next;
+			}else{
+				prev->next=next;
+			}
+
+			//짝수 리스트에 추가
+			if(evenHead==NULL){
+				evenHead=evenTail=cur;
+			}else{
+				evenTail->next=cur;
+				evenTail=cur;
+			}
+			//컷
+			cur->next=NULL;
+			cur=next;
+		}else{
+			prev=cur;
+			cur=cur->next;
+		}
+	}
+
+	if(evenHead!=NULL){
+		if(ll->head==NULL){
+			ll->head=evenHead;
+		}
+		else{
+			prev->next=evenHead;
+		}
+	}
 }
 
 ///////////////////////////////////////////////////////////////////////////////////

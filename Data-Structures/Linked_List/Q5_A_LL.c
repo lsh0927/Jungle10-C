@@ -39,6 +39,7 @@ int removeNode(LinkedList *ll, int index);
 int main()
 {
 	int c, i;
+	c=1;
 	LinkedList ll;
 	LinkedList resultFrontList, resultBackList;
 
@@ -102,7 +103,40 @@ int main()
 
 void frontBackSplitLinkedList(LinkedList *ll, LinkedList *resultFrontList, LinkedList *resultBackList)
 {
-	/* add your code here */
+    if (ll == NULL || ll->head == NULL) {
+        resultFrontList->head = NULL;
+        resultFrontList->size = 0;
+        resultBackList->head = NULL;
+        resultBackList->size = 0;
+        return;
+    }
+
+	int totalSize = ll->size;  // 이미 있는 size 사용
+    int frontSize = (totalSize + 1) / 2;  // 홀수면 앞쪽이 하나 더
+
+    ListNode* cur = ll->head;
+    ListNode* prev = NULL;
+
+    // frontSize-1번 이동 (frontSize개의 노드를 앞쪽에 남기기 위해)
+    for (int i = 0; i < frontSize - 1; i++) {
+        prev = cur;
+        cur = cur->next;
+    }
+	// 리스트 분리
+    ListNode* backHead = cur->next;
+    cur->next = NULL;
+	
+	//결과 설정
+	resultFrontList->head= ll->head;
+	resultFrontList->size=frontSize;
+	resultBackList->head= backHead;
+	resultBackList->size=totalSize-frontSize;
+
+
+	// 원본 리스트 초기화 (하지않으면 free 과정에서 같은 노드를 여러번 해제하려고 함)
+    ll->head = NULL;
+    ll->size = 0;
+	return;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////
